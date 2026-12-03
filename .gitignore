@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Netlify local state
+.netlify/
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# Heavy media files (do not commit binary audio/video to Git)
+public/audio/*.m4a
+public/audio/*.mp3
+*.mp4
+*.wav
+*.zip
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

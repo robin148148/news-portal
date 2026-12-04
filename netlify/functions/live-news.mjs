@@ -13,24 +13,42 @@ const RSS_SOURCES = [
 
 const HTML_ENTITIES = {
   amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ",
-  agrave: "à", aacute: "á", acirc: "â", atilde: "ã",
-  Agrave: "À", Aacute: "Á", Acirc: "Â", Atilde: "Ã",
-  egrave: "è", eacute: "é", ecirc: "ê",
-  Egrave: "È", Eacute: "É", Ecirc: "Ê",
-  igrave: "ì", iacute: "í", Igrave: "Ì", Iacute: "Í",
-  ograve: "ò", oacute: "ó", ocirc: "ô", otilde: "õ",
-  Ograve: "Ò", Oacute: "Ó", Ocirc: "Ô", Otilde: "Õ",
-  ugrave: "ù", uacute: "ú", Ugrave: "Ù", Uacute: "Ú",
-  yacute: "ý", Yacute: "Ý",
-  ldquo: "“", rdquo: "”", lsquo: "‘", rsquo: "’", ndash: "–", mdash: "—", hellip: "…",
+  agrave: "à", aacute: "á", acirc: "â", atilde: "ã", auml: "ä", aring: "å",
+  Agrave: "À", Aacute: "Á", Acirc: "Â", Atilde: "Ã", Auml: "Ä", Aring: "Å",
+  egrave: "è", eacute: "é", ecirc: "ê", euml: "ë",
+  Egrave: "È", Eacute: "É", Ecirc: "Ê", Euml: "Ë",
+  igrave: "ì", iacute: "í", icirc: "î", iuml: "ï",
+  Igrave: "Ì", Iacute: "Í", Icirc: "Î", Iuml: "Ï",
+  ograve: "ò", oacute: "ó", ocirc: "ô", otilde: "õ", ouml: "ö",
+  Ograve: "Ò", Oacute: "Ó", Ocirc: "Ô", Otilde: "Õ", Ouml: "Ö",
+  ugrave: "ù", uacute: "ú", ucirc: "û", uuml: "ü",
+  Ugrave: "Ù", Uacute: "Ú", Ucirc: "Û", Uuml: "Ü",
+  yacute: "ý", yuml: "ÿ", Yacute: "Ý", Yuml: "Ÿ",
+  ccedil: "ç", Ccedil: "Ç", ntilde: "ñ", Ntilde: "Ñ",
+  eth: "ð", ETH: "Ð",
+  ldquo: "“", rdquo: "”", lsquo: "‘", rsquo: "’", sbquo: "‚", bdquo: "„",
+  laquo: "«", raquo: "»", ndash: "–", mdash: "—", hellip: "…",
+  middot: "·", bull: "•", deg: "°", copy: "©", reg: "®", trade: "™",
+  times: "×", divide: "÷", plusmn: "±",
 };
 
 function decodeEntities(input) {
-  return String(input || "")
-    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
-    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
-    .replace(/&#(\d+);/g, (_, dec) => String.fromCodePoint(parseInt(dec, 10)))
-    .replace(/&([a-z]+);/gi, (m, name) => HTML_ENTITIES[name] ?? m);
+  let out = String(input || "").replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1");
+  for (let pass = 0; pass < 2; pass++) {
+    const prev = out;
+    out = out
+      .replace(/&#x([0-9a-f]+);/gi, (_, hex) => {
+        const cp = parseInt(hex, 16);
+        return Number.isFinite(cp) && cp > 0 && cp <= 0x10ffff ? String.fromCodePoint(cp) : _;
+      })
+      .replace(/&#(\d+);/g, (_, dec) => {
+        const cp = parseInt(dec, 10);
+        return Number.isFinite(cp) && cp > 0 && cp <= 0x10ffff ? String.fromCodePoint(cp) : _;
+      })
+      .replace(/&([a-z]+);/gi, (m, name) => HTML_ENTITIES[name] ?? HTML_ENTITIES[name.toLowerCase()] ?? m);
+    if (out === prev) break;
+  }
+  return out;
 }
 
 function stripHtml(input) {
@@ -48,11 +66,11 @@ function extractTag(block, tag) {
 
 function extractThumbnail(block, rawDesc) {
   const fromImg = rawDesc.match(/<img[^>]+src=["']([^"']+)["']/i);
-  if (fromImg && fromImg[1]?.startsWith("http")) return fromImg[1];
+  if (fromImg && fromImg[1]?.startsWith("http")) return decodeEntities(fromImg[1]).trim();
   const fromEnc = block.match(/<enclosure[^>]+url=["']([^"']+)["']/i);
-  if (fromEnc && fromEnc[1]?.startsWith("http")) return fromEnc[1];
+  if (fromEnc && fromEnc[1]?.startsWith("http")) return decodeEntities(fromEnc[1]).trim();
   const fromMedia = block.match(/<media:content[^>]+url=["']([^"']+)["']/i);
-  if (fromMedia && fromMedia[1]?.startsWith("http")) return fromMedia[1];
+  if (fromMedia && fromMedia[1]?.startsWith("http")) return decodeEntities(fromMedia[1]).trim();
   return "";
 }
 

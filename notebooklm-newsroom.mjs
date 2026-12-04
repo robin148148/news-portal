@@ -76,15 +76,47 @@ function classifyArticle(title, desc) {
   return "Chính trị";
 }
 
+const HTML_ENTITIES = {
+  amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ",
+  agrave: "à", aacute: "á", acirc: "â", atilde: "ã", auml: "ä", aring: "å",
+  Agrave: "À", Aacute: "Á", Acirc: "Â", Atilde: "Ã", Auml: "Ä", Aring: "Å",
+  egrave: "è", eacute: "é", ecirc: "ê", euml: "ë",
+  Egrave: "È", Eacute: "É", Ecirc: "Ê", Euml: "Ë",
+  igrave: "ì", iacute: "í", icirc: "î", iuml: "ï",
+  Igrave: "Ì", Iacute: "Í", Icirc: "Î", Iuml: "Ï",
+  ograve: "ò", oacute: "ó", ocirc: "ô", otilde: "õ", ouml: "ö",
+  Ograve: "Ò", Oacute: "Ó", Ocirc: "Ô", Otilde: "Õ", Ouml: "Ö",
+  ugrave: "ù", uacute: "ú", ucirc: "û", uuml: "ü",
+  Ugrave: "Ù", Uacute: "Ú", Ucirc: "Û", Uuml: "Ü",
+  yacute: "ý", yuml: "ÿ", Yacute: "Ý", Yuml: "Ÿ",
+  ccedil: "ç", Ccedil: "Ç", ntilde: "ñ", Ntilde: "Ñ",
+  ldquo: "“", rdquo: "”", lsquo: "‘", rsquo: "’", laquo: "«", raquo: "»",
+  ndash: "–", mdash: "—", hellip: "…", middot: "·", bull: "•", deg: "°",
+};
+
+function decodeEntities(input) {
+  let out = String(input || "").replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1");
+  for (let pass = 0; pass < 2; pass++) {
+    const prev = out;
+    out = out
+      .replace(/&#x([0-9a-f]+);/gi, (_, hex) => {
+        const cp = parseInt(hex, 16);
+        return Number.isFinite(cp) && cp > 0 && cp <= 0x10ffff ? String.fromCodePoint(cp) : _;
+      })
+      .replace(/&#(\d+);/g, (_, dec) => {
+        const cp = parseInt(dec, 10);
+        return Number.isFinite(cp) && cp > 0 && cp <= 0x10ffff ? String.fromCodePoint(cp) : _;
+      })
+      .replace(/&([a-z]+);/gi, (m, name) => HTML_ENTITIES[name] ?? HTML_ENTITIES[name.toLowerCase()] ?? m);
+    if (out === prev) break;
+  }
+  return out;
+}
+
 function cleanXmlText(str) {
   if (!str) return "";
-  return str
-    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
+  return decodeEntities(str)
     .replace(/<[^>]+>/g, " ")
-    .replace(/&nbsp;/g, " ")
-    .replace(/&amp;/g, "&")
-    .replace(/&quot;/g, '"')
-    .replace(/&#039;/g, "'")
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -129,7 +161,7 @@ async function fetchLiveRssArticles() {
         const imgMatch =
           rawDesc.match(/<img[^>]+src=["']([^"']+)["']/i) ||
           block.match(/<enclosure[^>]+url=["']([^"']+)["']/i);
-        const thumbnail = imgMatch ? imgMatch[1] : "";
+        const thumbnail = imgMatch ? decodeEntities(imgMatch[1]).trim() : "";
 
         const title = cleanXmlText(rawTitle);
         const tldr = cleanXmlText(rawDesc);

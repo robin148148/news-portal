@@ -1,4 +1,3 @@
-// Tự động sinh bởi NotebookLM x Antigravity Newsroom Pipeline
 window.NOTEBOOKLM_DAILY_DIGEST = {
   "generatedAt": "2026-11-13T03:13:03.784Z",
   "displayDate": "13/11/2026",
@@ -312,7 +311,7 @@ window.NOTEBOOKLM_DAILY_DIGEST = {
       "tldr": "Bộ trưởng Tài chính Ngô Văn Tuấn và Bộ trưởng Khoa học và Công nghệ Vũ Hải Quân sẽ trả lời chất vấn trước Quốc hội ngày 12/11 về đầu tư công, thuế, chuyển đổi số và trí tuệ nhân tạo.",
       "source": "VnExpress",
       "link": "https://vnexpress.net/hai-bo-truong-tai-chinh-khoa-hoc-va-cong-nghe-se-tra-loi-chat-van-5136979.html",
-      "thumbnail": "https://i1-vnexpress.vnecdn.net/2026/10/26/Unknown57-1792999835-1860-1792999839.jpg?w=1200&amp;h=0&amp;q=100&amp;dpr=1&amp;fit=crop&amp;s=ElIFbEFZL1NR93lOBbZhkg",
+      "thumbnail": "https://i1-vnexpress.vnecdn.net/2026/10/26/Unknown57-1792999835-1860-1792999839.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=ElIFbEFZL1NR93lOBbZhkg",
       "prominence": "Tin thường"
     },
     {
@@ -378,7 +377,7 @@ window.NOTEBOOKLM_DAILY_DIGEST = {
       "tldr": "Tổng Bí thư, Chủ tịch nước Tô Lâm yêu cầu làm rõ trách nhiệm của chủ đầu tư khi vi phạm quy định phòng cháy, chữa cháy, bảo đảm người mua, thuê nhà không phải gánh chịu hậu quả thay.",
       "source": "VnExpress",
       "link": "https://vnexpress.net/tong-bi-thu-chu-tich-nuoc-khong-de-nguoi-mua-nha-ganh-hau-qua-sai-pham-phong-chay-5136928.html",
-      "thumbnail": "https://i1-vnexpress.vnecdn.net/2026/10/26/wm1-wm1-2aobor89cukrzovbc5todfygl6-6696-4061-1792993790.jpg?w=1200&amp;h=0&amp;q=100&amp;dpr=1&amp;fit=crop&amp;s=ZLt-PzVLMgy8YKjJnW7zKw",
+      "thumbnail": "https://i1-vnexpress.vnecdn.net/2026/10/26/wm1-wm1-2aobor89cukrzovbc5todfygl6-6696-4061-1792993790.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=ZLt-PzVLMgy8YKjJnW7zKw",
       "prominence": "Tin thường"
     },
     {
@@ -429,7 +428,7 @@ window.NOTEBOOKLM_DAILY_DIGEST = {
       "stt": 27,
       "publishedAt": "26/10/2026 12:04",
       "category": "Công nghệ AI",
-      "title": "Vụ mua kh&acirc;u nhục nhận cục xương: Gi&aacute;m đốc l&ecirc;n mạng học c&ocirc;ng thức, d&ugrave;ng ChatGPT thay m&aacute;c",
+      "title": "Vụ mua khâu nhục nhận cục xương: Giám đốc lên mạng học công thức, dùng ChatGPT thay mác",
       "tldr": "Khi thấy sản phẩm Kh u nhục vị Tứ Xuy n của c ng ty kh ng ti u thụ được, Gi m đốc c ng ty TNHH thực phẩm Z FOODDELI đ d ng c ng cụ ChatGPT để thiết kế nh n m c Kh u nhục Thất Kh Lạng Sơn rồi thay v o sản phẩm cũ để b n ra thị trường.",
       "source": "Thanh Niên",
       "link": "https://thanhnien.vn/vu-mua-khau-nhuc-nhan-cuc-xuong-giam-doc-len-mang-hoc-cong-thuc-dung-chatgpt-thay-mac-185261026113001909.htm",
@@ -444,7 +443,7 @@ window.NOTEBOOKLM_DAILY_DIGEST = {
       "tldr": "AI đang rút ngắn thời gian biến lỗ hổng bảo mật thành công cụ tấn công trong vòng 24 giờ, còn nhiều doanh nghiệp mất 1-2 tháng để khắc phục, theo đại diện Microsoft.",
       "source": "VnExpress",
       "link": "https://vnexpress.net/ai-giup-hacker-khai-thac-lo-hong-duoi-mot-ngay-5136791.html",
-      "thumbnail": "https://i1-vnexpress.vnecdn.net/2026/10/26/wm1-wm1-img-jpg-1792985026-2170-1792985275.jpg?w=1200&amp;h=0&amp;q=100&amp;dpr=1&amp;fit=crop&amp;s=obXNZR5PUM1lqKPh4MFIQQ",
+      "thumbnail": "https://i1-vnexpress.vnecdn.net/2026/10/26/wm1-wm1-img-jpg-1792985026-2170-1792985275.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=obXNZR5PUM1lqKPh4MFIQQ",
       "prominence": "Tin thường"
     },
     {
@@ -455,14 +454,14 @@ window.NOTEBOOKLM_DAILY_DIGEST = {
       "tldr": "Ủy ban Quốc phòng, An ninh và Đối ngoại đề nghị làm rõ trách nhiệm của chủ đầu tư, chủ sở hữu công trình và đơn vị tư vấn khi bỏ thủ tục kiểm tra, chấp thuận kết quả nghiệm thu phòng cháy, chữa cháy.",
       "source": "VnExpress",
       "link": "https://vnexpress.net/de-nghi-lam-ro-trach-nhiem-khi-chu-dau-tu-tu-nghiem-thu-phong-chay-5136811.html",
-      "thumbnail": "https://i1-vnexpress.vnecdn.net/2026/10/26/dscf2462-jpg-1792983322-2882-1792983778.jpg?w=1200&amp;h=0&amp;q=100&amp;dpr=1&amp;fit=crop&amp;s=sXbuVlEGrcrrDbFNjw8WfQ",
+      "thumbnail": "https://i1-vnexpress.vnecdn.net/2026/10/26/dscf2462-jpg-1792983322-2882-1792983778.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=sXbuVlEGrcrrDbFNjw8WfQ",
       "prominence": "Tin thường"
     },
     {
       "stt": 30,
       "publishedAt": "26/10/2026 11:31",
       "category": "Chính trị",
-      "title": "H&oacute;a đơn điện nước &#039;tăng bất thường&#039; do đo sai, người d&acirc;n cần được ho&agrave;n tiền thu thừa",
+      "title": "Hóa đơn điện nước 'tăng bất thường' do đo sai, người dân cần được hoàn tiền thu thừa",
       "tldr": "Dẫn v dụ khi h a đơn nước tăng bất thường, đại biểu Quốc hội lưu luật Đo lường cần sửa đổi cho ph p người d n được kiểm tra khi nghi ngờ đo sai v được trả lại khoản tiền thu thừa.",
       "source": "Thanh Niên",
       "link": "https://thanhnien.vn/hoa-don-dien-nuoc-tang-bat-thuong-do-do-sai-nguoi-dan-can-duoc-hoan-tien-thu-thua-185261026105803883.htm",
@@ -517,7 +516,7 @@ window.NOTEBOOKLM_DAILY_DIGEST = {
       "stt": 35,
       "publishedAt": "26/10/2026 10:26",
       "category": "Tai nạn",
-      "title": "C&ocirc;ng an Gia Lai điều tra vụ ch&aacute;y nh&agrave; l&agrave;m 2 cha con tử vong",
+      "title": "Công an Gia Lai điều tra vụ cháy nhà làm 2 cha con tử vong",
       "tldr": "Một vụ ch y nh xảy ra rạng s ng 26.10 tại x Vĩnh Thịnh (Gia Lai) l m 2 cha con tử vong. Cơ quan c ng an đang điều tra, x c định nguy n nh n vụ hỏa hoạn.",
       "source": "Thanh Niên",
       "link": "https://thanhnien.vn/cong-an-gia-lai-dieu-tra-vu-chay-nha-lam-2-cha-con-tu-vong-185261026100737673.htm",
@@ -532,7 +531,7 @@ window.NOTEBOOKLM_DAILY_DIGEST = {
       "tldr": "Dù là tình nguyện viên, Ondrej Sury đóng vai trò chính trong việc triển khai nhanh bản vá lỗi cho hai lỗ hổng PHP2Shell, vốn có thể gây sập mạng Internet.",
       "source": "VnExpress",
       "link": "https://vnexpress.net/nguoi-dung-sau-cuoc-giai-cuu-internet-khoi-tham-hoa-php-5136800.html",
-      "thumbnail": "https://i1-vnexpress.vnecdn.net/2026/10/26/OndrejSury-1792980915-7514-1792981016.png?w=1200&amp;h=0&amp;q=100&amp;dpr=1&amp;fit=crop&amp;s=w4dsBhuX3GeLnveyto60xA",
+      "thumbnail": "https://i1-vnexpress.vnecdn.net/2026/10/26/OndrejSury-1792980915-7514-1792981016.png?w=1200&h=0&q=100&dpr=1&fit=crop&s=w4dsBhuX3GeLnveyto60xA",
       "prominence": "Tin thường"
     }
   ]

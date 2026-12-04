@@ -455,22 +455,42 @@ function taoTomTatTLDR(rawHtml, fallbackTitle) {
  */
 function lamSachChuoiText(str) {
   if (!str) return "";
-  return str
-    .replace(/&amp;/g, "&")
-    .replace(/&quot;/g, '"')
-    .replace(/&apos;/g, "'")
-    .replace(/&#39;/g, "'")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&nbsp;/g, " ")
-    .replace(/&#8216;/g, "‘")
-    .replace(/&#8217;/g, "’")
-    .replace(/&#8220;/g, "“")
-    .replace(/&#8221;/g, "”")
-    .replace(/&#8211;/g, "–")
-    .replace(/&#8212;/g, "—")
-    .replace(/\s+/g, " ")
-    .trim();
+  var NAMED_ENTITIES = {
+    amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ",
+    agrave: "à", aacute: "á", acirc: "â", atilde: "ã", auml: "ä", aring: "å",
+    Agrave: "À", Aacute: "Á", Acirc: "Â", Atilde: "Ã", Auml: "Ä", Aring: "Å",
+    egrave: "è", eacute: "é", ecirc: "ê", euml: "ë",
+    Egrave: "È", Eacute: "É", Ecirc: "Ê", Euml: "Ë",
+    igrave: "ì", iacute: "í", icirc: "î", iuml: "ï",
+    Igrave: "Ì", Iacute: "Í", Icirc: "Î", Iuml: "Ï",
+    ograve: "ò", oacute: "ó", ocirc: "ô", otilde: "õ", ouml: "ö",
+    Ograve: "Ò", Oacute: "Ó", Ocirc: "Ô", Otilde: "Õ", Ouml: "Ö",
+    ugrave: "ù", uacute: "ú", ucirc: "û", uuml: "ü",
+    Ugrave: "Ù", Uacute: "Ú", Ucirc: "Û", Uuml: "Ü",
+    yacute: "ý", yuml: "ÿ", Yacute: "Ý", Yuml: "Ÿ",
+    ccedil: "ç", Ccedil: "Ç", ntilde: "ñ", Ntilde: "Ñ",
+    ldquo: "“", rdquo: "”", lsquo: "‘", rsquo: "’",
+    laquo: "«", raquo: "»", ndash: "–", mdash: "—", hellip: "…",
+    middot: "·", bull: "•", deg: "°"
+  };
+  var out = String(str).replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1");
+  for (var pass = 0; pass < 2; pass++) {
+    var prev = out;
+    out = out
+      .replace(/&#x([0-9a-f]+);/gi, function(_, hex) {
+        var cp = parseInt(hex, 16);
+        return (!isNaN(cp) && cp > 0) ? String.fromCharCode(cp) : _;
+      })
+      .replace(/&#(\d+);/g, function(_, dec) {
+        var cp = parseInt(dec, 10);
+        return (!isNaN(cp) && cp > 0) ? String.fromCharCode(cp) : _;
+      })
+      .replace(/&([a-z]+);/gi, function(m, name) {
+        return NAMED_ENTITIES[name] || NAMED_ENTITIES[name.toLowerCase()] || m;
+      });
+    if (out === prev) break;
+  }
+  return out.replace(/\s+/g, " ").trim();
 }
 
 /**
